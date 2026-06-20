@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 AI Media Studio Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>🎬 AI Media Studio Pro</h1>
+            <p>Generate Videos, Images, and Storyboards — You pay nothing!</p>
+            <div class="badge">🚀 Powered by Puter.js</div>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="video">🎬 Video</button>
+            <button class="tab-btn" data-tab="image">🖼️ Image</button>
+            <button class="tab-btn" data-tab="storyboard">📖 Storyboard</button>
+        </div>
+
+        <!-- ============ TAB 1: VIDEO GENERATOR ============ -->
+        <div id="videoTab" class="tab-content active">
+            <div class="generator-box">
+                <div class="form-group">
+                    <label for="videoPrompt">📝 Describe your video</label>
+                    <textarea id="videoPrompt" rows="3" placeholder="Example: A futuristic city at night with neon lights and flying cars">A cinematic shot of a futuristic city at night with neon lights</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="videoModel">🤖 Model</label>
+                        <select id="videoModel">
+                            <optgroup label="🔵 OpenAI">
+                                <option value="sora-2-pro">Sora 2 Pro (Best)</option>
+                                <option value="sora-2">Sora 2 (Faster)</option>
+                            </optgroup>
+                            <optgroup label="🟢 Google">
+                                <option value="google/veo-3.1">Veo 3.1</option>
+                                <option value="google/veo-3.1-lite">Veo 3.1 Lite</option>
+                            </optgroup>
+                            <optgroup label="🟣 ByteDance">
+                                <option value="bytedance/seedance-1.0-pro">Seedance 1.0 Pro</option>
+                                <option value="bytedance/seedance-1.0-lite">Seedance 1.0 Lite</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoDuration">⏱️ Duration</label>
+                        <select id="videoDuration">
+                            <option value="4">4 seconds</option>
+                            <option value="8" selected>8 seconds</option>
+                            <option value="12">12 seconds</option>
+                            <option value="15">15 seconds (Seedance only)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="videoAspect">📐 Aspect Ratio</label>
+                        <select id="videoAspect">
+                            <option value="16:9">16:9 (Landscape)</option>
+                            <option value="9:16">9:16 (Portrait)</option>
+                            <option value="1:1">1:1 (Square)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoResolution">📺 Resolution</label>
+                        <select id="videoResolution">
+                            <option value="720p">720p</option>
+                            <option value="1080p">1080p</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="videoAudio" checked> 🎵 Generate Audio
+                    </label>
+                </div>
+
+                <button id="generateVideoBtn" class="btn-primary">🎬 Generate Video</button>
+            </div>
+        </div>
+
+        <!-- ============ TAB 2: IMAGE GENERATOR ============ -->
+        <div id="imageTab" class="tab-content">
+            <div class="generator-box">
+                <div class="form-group">
+                    <label for="imagePrompt">🎨 Describe your image</label>
+                    <textarea id="imagePrompt" rows="3" placeholder="Example: A beautiful sunset over a calm ocean">A beautiful sunset over a calm ocean with vibrant colors</textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="imageModel">🤖 Model</label>
+                        <select id="imageModel">
+                            <option value="gpt-image-2">GPT-Image-2 (Best)</option>
+                            <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL</option>
+                            <option value="openai/dall-e-3">DALL-E 3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageSize">📐 Size</label>
+                        <select id="imageSize">
+                            <option value="1024x1024">1:1 (1024x1024)</option>
+                            <option value="1024x1792">9:16 (1024x1792)</option>
+                            <option value="1792x1024">16:9 (1792x1024)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="imageUpscale"> ⬆️ Upscale to 4K
+                    </label>
+                </div>
+
+                <button id="generateImageBtn" class="btn-primary">🎨 Generate Image</button>
+            </div>
+        </div>
+
+        <!-- ============ TAB 3: STORYBOARD GENERATOR ============ -->
+        <div id="storyboardTab" class="tab-content">
+            <div class="generator-box">
+                <div class="form-group">
+                    <label for="storyPrompt">📖 Story Description</label>
+                    <textarea id="storyPrompt" rows="3" placeholder="Example: A hero's journey through a magical forest">A brave knight named Sir Arthur travels through a magical forest, meets a wise wizard, and defeats a dragon to save the kingdom</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="storyCharacters">👤 Character Names (comma separated)</label>
+                    <input type="text" id="storyCharacters" placeholder="Sir Arthur, Wizard Merlin, Dragon" value="Sir Arthur, Merlin, Dragon">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="storyScenes">🎬 Number of Scenes</label>
+                        <select id="storyScenes">
+                            <option value="3">3 Scenes</option>
+                            <option value="5" selected>5 Scenes</option>
+                            <option value="7">7 Scenes</option>
+                            <option value="10">10 Scenes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storyStyle">🎨 Style</label>
+                        <select id="storyStyle">
+                            <option value="cinematic">Cinematic</option>
+                            <option value="anime">Anime</option>
+                            <option value="cartoon">Cartoon</option>
+                            <option value="realistic">Realistic</option>
+                            <option value="fantasy">Fantasy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="storyConsistent" checked> 👤 Keep Characters Consistent
+                    </label>
+                </div>
+
+                <button id="generateStoryBtn" class="btn-primary">📖 Generate Storyboard</button>
+            </div>
+
+            <!-- Storyboard Results -->
+            <div id="storyResults" class="story-results" style="display:none;">
+                <h3>📖 Storyboard</h3>
+                <div id="storyScenesContainer"></div>
+                <button id="exportStoryBtn" class="btn-secondary">📥 Export Storyboard</button>
+            </div>
+        </div>
+
+        <!-- ============ LOADING & RESULTS ============ -->
+        <div id="loadingIndicator" class="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p id="loadingText">🎥 Generating your media... This takes 1-2 minutes</p>
+            <p class="hint">You'll be prompted to sign in to your Puter account</p>
+        </div>
+
+        <div id="statusMessage" class="status"></div>
+
+        <!-- Video Results -->
+        <div id="videoResults" class="results-container" style="display:none;">
+            <video id="videoPlayer" controls></video>
+            <div class="result-actions">
+                <button id="downloadVideoBtn" class="btn-secondary">⬇️ Download Video</button>
+                <button id="resetVideoBtn" class="btn-secondary">🔄 Generate Another</button>
+            </div>
+        </div>
+
+        <!-- Image Results -->
+        <div id="imageResults" class="results-container" style="display:none;">
+            <img id="imageDisplay" src="" alt="Generated Image">
+            <div class="result-actions">
+                <button id="downloadImageBtn" class="btn-secondary">⬇️ Download Image</button>
+                <button id="resetImageBtn" class="btn-secondary">🔄 Generate Another</button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>💡 Powered by <a href="https://puter.com" target="_blank">Puter.js</a> — Users pay for their own generations. You pay $0!</p>
+        </footer>
+    </div>
+
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="app.js"></script>
+</body>
+</html>
